@@ -82,3 +82,9 @@ html[data-wipe="visual"] .seam { animation-name: seam-from-left; }
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+html:has(dialog[open]) { overflow: hidden; }
+
+/* A thumbnail growing into a project header. */
+::view-transition-group(hero) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }

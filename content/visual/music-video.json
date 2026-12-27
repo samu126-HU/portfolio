@@ -1,0 +1,31 @@
+{
+  "title": "[Music video]",
+  "type": "video",
+  "category": "Music videos",
+  "date": "[DATE]",
+  "role": "[YOUR ROLE]",
+  "gear": [
+    "[CAMERA]",
+    "[LENS]"
+  ],
+  "summary": "[One sentence about this project]",
+  "story": [
+    "[Short story: who it was for, what they needed.]",
+    "[How you approached it and what was delivered.]"
+  ],
+  "featured": true,
+  "order": 3,
+  "cover": "01.jpg",
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "Placeholder image 1 for [Music video]"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "Placeholder image 2 for [Music video]"
+    }
+  ],
+  "preview": "music-video.mp4",
+  "youtubeId": ""
+}

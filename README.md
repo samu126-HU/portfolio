@@ -10,10 +10,17 @@ npm run build      # static site in out/
 
 Text such as name, tagline and email lives in `content/site.json`; the main menu in `content/menu.json`.
 
+## Add a shoot or film
+1. Put the original images in `media/<name>/`.
+2. Copy a file in `content/visual/` to `content/visual/<name>.json` and edit it.
+3. For video, put a short muted loop in `public/video/` and set `preview` and `youtubeId`.
+
+The showreel is set under `reel` in `content/site.json`. Image sizes and blur placeholders are made automatically.
+
 ## Stages
 - [x] 1. Layout and navigation
 - [x] 2. Main menu (landing)
-- [ ] 3. Visual side
+- [x] 3. Visual side
 - [ ] 4. Code side
 - [ ] 5. About and contact
 - [ ] 6. Animation polish

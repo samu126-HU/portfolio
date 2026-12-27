@@ -4,7 +4,18 @@
   "bio": "[BIO]",
   "email": "[EMAIL]",
   "socials": [
-    { "label": "[SOCIAL 1]", "url": "" },
-    { "label": "[SOCIAL 2]", "url": "" }
-  ]
+    {
+      "label": "[SOCIAL 1]",
+      "url": ""
+    },
+    {
+      "label": "[SOCIAL 2]",
+      "url": ""
+    }
+  ],
+  "reel": {
+    "loop": "showreel.mp4",
+    "poster": "showreel-poster.jpg",
+    "youtubeId": ""
+  }
 }

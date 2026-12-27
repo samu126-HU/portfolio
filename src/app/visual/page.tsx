@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
-import { PageStub } from "@/components/shared/PageStub";
+import site from "@content/site.json";
+import { Featured } from "@/components/visual/Featured";
+import { Gallery } from "@/components/visual/Gallery";
+import { Showreel } from "@/components/visual/Showreel";
+import { visualProjects } from "@/lib/visual";
 
-export const metadata: Metadata = { title: "Visual", description: "Photography and video by Andras Perak." };
+export const metadata: Metadata = { title: "Photography and video", description: `Photography and video by ${site.name}.` };
 
-export default function Page() {
-  return <PageStub title="Visual" next="Showreel, featured shoots and gallery arrive in stage 3." />;
+export default function VisualPage() {
+  const projects = visualProjects();
+  return (
+    <>
+      <Showreel name={site.name} {...site.reel} />
+      <Featured projects={projects.filter((p) => p.featured)} />
+      <Gallery projects={projects} />
+    </>
+  );
 }

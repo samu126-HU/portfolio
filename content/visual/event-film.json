@@ -1,0 +1,31 @@
+{
+  "title": "[Event film]",
+  "type": "video",
+  "category": "Events",
+  "date": "[DATE]",
+  "role": "[YOUR ROLE]",
+  "gear": [
+    "[CAMERA]",
+    "[LENS]"
+  ],
+  "summary": "[One sentence about this project]",
+  "story": [
+    "[Short story: who it was for, what they needed.]",
+    "[How you approached it and what was delivered.]"
+  ],
+  "featured": false,
+  "order": 4,
+  "cover": "01.jpg",
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "Placeholder image 1 for [Event film]"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "Placeholder image 2 for [Event film]"
+    }
+  ],
+  "preview": "event-film.mp4",
+  "youtubeId": ""
+}
