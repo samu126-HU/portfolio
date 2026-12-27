@@ -23,10 +23,15 @@ The showreel is set under `reel` in `content/site.json`. Image sizes and blur pl
 
 Skills are grouped in `content/skills.json`.
 
+## Your details (`content/site.json`)
+- `email`, `socials`, `bio`, `about`: shown on About and Contact.
+- `formKey`: access key from web3forms.com; turns on the contact form. It is visible in the site's code, as such keys are meant to be.
+- `about.portrait`, `about.cv`: put the files in `public/` and write e.g. `/cv.pdf`.
+
 ## Stages
 - [x] 1. Layout and navigation
 - [x] 2. Main menu (landing)
 - [x] 3. Visual side
 - [x] 4. Code side
-- [ ] 5. About and contact
+- [x] 5. About and contact
 - [ ] 6. Animation polish

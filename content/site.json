@@ -17,5 +17,13 @@
     "loop": "showreel.mp4",
     "poster": "showreel-poster.jpg",
     "youtubeId": ""
+  },
+  "formKey": "",
+  "about": {
+    "portrait": "",
+    "cv": "",
+    "visual": "[How you work with a camera: what you shoot and what clients get.]",
+    "code": "[How you work as a developer: what you build and what you care about.]",
+    "both": "[How the two sides connect.]"
   }
 }
