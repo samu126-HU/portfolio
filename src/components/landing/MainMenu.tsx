@@ -53,10 +53,10 @@ export function MainMenu({ photo, projects }: Props) {
           <AnimatePresence initial={false}>
             <motion.div
               key={active}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0"
               style={{
                 backgroundColor: code ? "#0b1220" : "#100c0a",

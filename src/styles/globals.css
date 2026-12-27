@@ -35,6 +35,8 @@
   --color-line: var(--line);
   --font-display: var(--display);
   --font-sans: "Schibsted Grotesk Variable", sans-serif;
+  --default-transition-duration: 350ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Header height, so full-screen pages fit without scrolling. */
@@ -54,21 +56,24 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Ordinary page change: a short crossfade. */
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 180ms; }
+/* Ordinary page change: the old page fades, the new one settles into place. */
+::view-transition-old(root) { animation: 220ms ease-out both page-out; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both page-in; mix-blend-mode: normal; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 14px; } }
 
 /* Changing sides: the new page wipes over the old, led by the seam. */
-html[data-wipe]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-html[data-wipe]::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation: 520ms cubic-bezier(0.7, 0, 0.2, 1) both;
-}
+html[data-wipe]::view-transition-old(root) { animation: 800ms cubic-bezier(0.76, 0, 0.24, 1) both; }
+html[data-wipe="code"]::view-transition-old(root) { animation-name: recede-left; }
+html[data-wipe="visual"]::view-transition-old(root) { animation-name: recede-right; }
+html[data-wipe]::view-transition-new(root) { animation: 800ms cubic-bezier(0.76, 0, 0.24, 1) both; }
 html[data-wipe="code"]::view-transition-new(root) { animation-name: wipe-from-right; }
 html[data-wipe="visual"]::view-transition-new(root) { animation-name: wipe-from-left; }
+@keyframes recede-left { to { translate: -8% 0; opacity: 0.4; } }
+@keyframes recede-right { to { translate: 8% 0; opacity: 0.4; } }
 
 .seam { display: none; position: fixed; inset-block: 0; width: 2px; background: #f3ede4; z-index: 50; pointer-events: none; }
-html[data-wipe] .seam { display: block; animation: 520ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+html[data-wipe] .seam { display: block; animation: 800ms cubic-bezier(0.76, 0, 0.24, 1) both; }
 html[data-wipe="code"] .seam { animation-name: seam-from-right; }
 html[data-wipe="visual"] .seam { animation-name: seam-from-left; }
 
@@ -86,20 +91,16 @@ html[data-wipe="visual"] .seam { animation-name: seam-from-left; }
 html:has(dialog[open]) { overflow: hidden; }
 
 /* A thumbnail growing into a project header. */
-::view-transition-group(hero) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-group(hero) { animation-duration: 650ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }
 
-/* Scroll reveals, run by the browser. Where unsupported, content is simply there. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
+/* Scroll reveals: set up by Reveals.tsx, timed rather than tied to the wheel. */
+[data-reveal] {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes reveal { from { translate: 0 40px; } to { translate: 0 0; } }
+[data-reveal="wait"] { opacity: 0; translate: 0 36px; transition: none; }
+.reveal:nth-child(3n + 2) { transition-delay: 70ms; }
+.reveal:nth-child(3n) { transition-delay: 140ms; }
 
 /* Custom cursor: only switched on for a mouse. Dialogs and text fields keep the normal one. */
 html.cursor-on, html.cursor-on :is(a, button, label, video) { cursor: none; }

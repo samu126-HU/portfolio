@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import site from "@content/site.json";
 import { Cursor } from "@/components/shared/Cursor";
+import { Reveals } from "@/components/shared/Reveals";
 import { Header } from "@/components/shared/Header";
 import { Shell } from "@/components/shared/Shell";
 import { Transitions } from "@/components/shared/Transitions";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </Shell>
         </Transitions>
         <Cursor />
+        <Reveals />
       </body>
     </html>
   );
