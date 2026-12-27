@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { TransitionLink } from "@/components/shared/Transitions";
 import { asset } from "@/lib/asset";
 import type { VisualProject } from "@/lib/visual-types";
-import { Picture } from "./Picture";
-import { morph } from "./morph";
+import { Picture } from "@/components/shared/Picture";
+import { morph } from "@/components/shared/morph";
 
 /** Preview plays on hover or focus; touch screens get a Preview button. */
 export function VideoCard({ project }: { project: VisualProject }) {

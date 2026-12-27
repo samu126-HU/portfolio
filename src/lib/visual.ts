@@ -1,11 +1,10 @@
 // Server only: reads content/visual/*.json while the site is built.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import images from "@/generated/images.json";
+import { image as find } from "./images";
 import type { Img, VisualProject } from "./visual-types";
 
 const dir = path.join(process.cwd(), "content/visual");
-const manifest = images as Record<string, Omit<Img, "alt">>;
 const required = ["title", "type", "category", "cover", "photos", "story"];
 
 function load(file: string): VisualProject {
@@ -15,11 +14,7 @@ function load(file: string): VisualProject {
   if (missing.length) throw new Error(`content/visual/${file} is missing: ${missing.join(", ")}`);
   if (raw.type !== "photography" && raw.type !== "video") throw new Error(`content/visual/${file}: type must be photography or video`);
 
-  const image = (name: string, alt: string): Img => {
-    const found = manifest[`${slug}/${name}`];
-    if (!found) throw new Error(`content/visual/${file}: media/${slug}/${name} does not exist`);
-    return { ...found, alt };
-  };
+  const image = (name: string, alt: string): Img => find(slug, name, alt);
   const photos = raw.photos.map((p: { file: string; alt: string }) => image(p.file, p.alt));
   const cover = image(raw.cover, raw.photos.find((p: { file: string }) => p.file === raw.cover)?.alt ?? raw.title);
   return { gear: [], featured: false, order: 0, date: "", role: "", summary: "", ...raw, slug, cover, photos };

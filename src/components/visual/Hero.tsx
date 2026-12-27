@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { Img } from "@/lib/visual-types";
-import { Picture } from "./Picture";
+import { Picture } from "@/components/shared/Picture";
 
 /** Project header with a gentle parallax. */
 export function Hero({ img }: { img: Img }) {

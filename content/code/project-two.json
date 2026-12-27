@@ -1,0 +1,32 @@
+{
+  "name": "[Project Two]",
+  "summary": "[One line: what it does and for whom]",
+  "tech": [
+    "[Tech A]",
+    "[Tech C]"
+  ],
+  "order": 2,
+  "screenshots": [
+    {
+      "file": "01.jpg",
+      "alt": "Placeholder screenshot 1 of [Project Two]"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "Placeholder screenshot 2 of [Project Two]"
+    },
+    {
+      "file": "03.jpg",
+      "alt": "Placeholder screenshot 3 of [Project Two]"
+    }
+  ],
+  "problem": "[What problem this solves and who had it.]",
+  "role": "[What you were responsible for.]",
+  "approach": [
+    "[The main decisions you made and why.]",
+    "[What was hard and how you handled it.]"
+  ],
+  "result": "[What came out of it. Only real outcomes.]",
+  "github": "",
+  "demo": ""
+}

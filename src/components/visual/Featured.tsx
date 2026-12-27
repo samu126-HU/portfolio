@@ -2,8 +2,8 @@
 
 import { TransitionLink } from "@/components/shared/Transitions";
 import type { VisualProject } from "@/lib/visual-types";
-import { Picture } from "./Picture";
-import { morph } from "./morph";
+import { Picture } from "@/components/shared/Picture";
+import { morph } from "@/components/shared/morph";
 
 /** Each featured project stays put while the next one slides over it. */
 export function Featured({ projects }: { projects: VisualProject[] }) {

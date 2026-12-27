@@ -17,10 +17,16 @@ Text such as name, tagline and email lives in `content/site.json`; the main menu
 
 The showreel is set under `reel` in `content/site.json`. Image sizes and blur placeholders are made automatically.
 
+## Add a code project
+1. Put screenshots in `media/code-<name>/`.
+2. Copy a file in `content/code/` to `content/code/<name>.json` and edit it. Leave `github` or `demo` empty if there is none.
+
+Skills are grouped in `content/skills.json`.
+
 ## Stages
 - [x] 1. Layout and navigation
 - [x] 2. Main menu (landing)
 - [x] 3. Visual side
-- [ ] 4. Code side
+- [x] 4. Code side
 - [ ] 5. About and contact
 - [ ] 6. Animation polish

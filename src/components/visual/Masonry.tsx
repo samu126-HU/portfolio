@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Lightbox, type Shot } from "./Lightbox";
-import { Picture } from "./Picture";
+import { Picture } from "@/components/shared/Picture";
 
 /** Columns keep every photo at its own aspect ratio. */
 export function Masonry({ shots }: { shots: Shot[] }) {

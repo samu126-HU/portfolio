@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { TransitionLink } from "@/components/shared/Transitions";
 import type { Img } from "@/lib/visual-types";
-import { Picture } from "./Picture";
+import { Picture } from "@/components/shared/Picture";
 
 export type Shot = { img: Img; project?: { slug: string; title: string } };
 type Props = { shots: Shot[]; index: number | null; onChange: (index: number | null) => void };

@@ -1,0 +1,5 @@
+[
+  { "area": "[Area, e.g. Frontend]", "skills": ["[Skill]", "[Skill]", "[Skill]"] },
+  { "area": "[Area, e.g. Backend]", "skills": ["[Skill]", "[Skill]"] },
+  { "area": "[Area, e.g. Tools]", "skills": ["[Skill]", "[Skill]", "[Skill]"] }
+]

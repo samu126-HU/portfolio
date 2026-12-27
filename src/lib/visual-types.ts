@@ -1,4 +1,6 @@
-export type Img = { base: string; width: number; height: number; sizes: number[]; blur: string; alt: string };
+import type { Img } from "./image-types";
+
+export type { Img };
 
 export type VisualProject = {
   slug: string;
