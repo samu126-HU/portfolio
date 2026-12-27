@@ -37,6 +37,10 @@
   --font-sans: "Schibsted Grotesk Variable", sans-serif;
 }
 
+/* Header height, so full-screen pages fit without scrolling. */
+:root { --header: 131px; }
+@media (min-width: 640px) { :root { --header: 79px; } }
+
 html { color-scheme: dark; background: #100c0a; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 

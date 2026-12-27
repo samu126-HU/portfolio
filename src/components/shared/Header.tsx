@@ -26,7 +26,7 @@ export function Header() {
         <TransitionLink href="/" className="flex min-h-11 items-center text-lg font-semibold">
           {site.name}
         </TransitionLink>
-        <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:w-auto sm:justify-end">
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:w-auto sm:gap-x-6 sm:justify-end">
           <MotionConfig reducedMotion="user">
             <nav aria-label="Work" className="flex rounded-full border border-line p-1">
               {sides.map((s) => {
@@ -36,7 +36,7 @@ export function Header() {
                     key={s.id}
                     href={s.href}
                     aria-current={on ? "page" : undefined}
-                    className="relative flex min-h-11 items-center px-5 text-[15px]"
+                    className="relative flex min-h-11 items-center px-4 text-[15px] sm:px-5"
                   >
                     {on && <motion.span layoutId="side-pill" className="absolute inset-0 rounded-full bg-accent" />}
                     <span className={`relative ${on ? "font-semibold text-bg" : "text-muted"}`}>{s.label}</span>
@@ -45,7 +45,7 @@ export function Header() {
               })}
             </nav>
           </MotionConfig>
-          <nav aria-label="Pages" className="flex gap-5">
+          <nav aria-label="Pages" className="flex gap-4 sm:gap-5">
             {pages.map((p) => (
               <TransitionLink
                 key={p.href}

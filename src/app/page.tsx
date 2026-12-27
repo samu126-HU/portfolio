@@ -1,5 +1,5 @@
-import { PageStub } from "@/components/shared/PageStub";
+import { MainMenu } from "@/components/landing/MainMenu";
 
 export default function Home() {
-  return <PageStub title="What are you looking for?" next="The main menu is built in the next stage. Use the Visual / Code switch above for now." />;
+  return <MainMenu />;
 }
