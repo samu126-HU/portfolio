@@ -34,4 +34,4 @@ Skills are grouped in `content/skills.json`.
 - [x] 3. Visual side
 - [x] 4. Code side
 - [x] 5. About and contact
-- [ ] 6. Animation polish
+- [x] 6. Animation polish

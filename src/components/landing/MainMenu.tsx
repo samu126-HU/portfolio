@@ -4,22 +4,20 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import site from "@content/site.json";
 import menu from "@content/menu.json";
+import { Picture } from "@/components/shared/Picture";
+import { asset } from "@/lib/asset";
+import type { Img } from "@/lib/image-types";
 import { TransitionLink } from "@/components/shared/Transitions";
 
 type Id = (typeof menu)[number]["id"];
 
-/** Stand-in backdrops until real media exists (stage 3). */
-const backdrops: Record<string, string> = {
-  photography: "radial-gradient(90% 90% at 78% 35%, #6b3f22 0%, #2a1910 45%, #100c0a 100%)",
-  video: "linear-gradient(200deg, #7a3a1c 0%, #3a1a16 40%, #100c0a 80%)",
-  software: "linear-gradient(#22314d 1px, transparent 1px), linear-gradient(90deg, #22314d 1px, transparent 1px)",
-};
+const grid = "linear-gradient(#22314d 1px, transparent 1px), linear-gradient(90deg, #22314d 1px, transparent 1px)";
 
-const lines = ["$ ls projects", ...["[project-one]", "[project-two]", "[project-three]"]];
+type Props = { photo: Img; projects: string[] };
 
 /** Types the listing once; shows it whole when motion is reduced. */
-function Terminal() {
-  const full = lines.join("\n");
+function Terminal({ projects }: { projects: string[] }) {
+  const full = ["$ ls projects", ...projects].join("\n");
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -38,9 +36,15 @@ function Terminal() {
   );
 }
 
-export function MainMenu() {
+export function MainMenu({ photo, projects }: Props) {
   const [active, setActive] = useState<Id>(menu[0].id);
+  const [moving, setMoving] = useState(false);
   const code = active === "software";
+
+  // The reel only loads for mouse users who allow motion; others get its still frame.
+  useEffect(() => {
+    setMoving(window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -56,13 +60,23 @@ export function MainMenu() {
               className="absolute inset-0"
               style={{
                 backgroundColor: code ? "#0b1220" : "#100c0a",
-                backgroundImage: backdrops[active],
+                backgroundImage: code ? grid : undefined,
                 backgroundSize: code ? "48px 48px" : undefined,
               }}
             >
-              <div className="absolute right-12 top-16 hidden text-sm text-[#cfc8c0] md:block">
-                {code ? <Terminal /> : menu.find((m) => m.id === active)?.preview}
-              </div>
+              {active === "photography" && <Picture img={photo} sizes="100vw" priority className="h-full w-full object-cover" />}
+              {active === "video" &&
+                (moving ? (
+                  <video className="h-full w-full object-cover" src={asset(`/video/${site.reel.loop}`)} poster={asset(`/video/${site.reel.poster}`)} autoPlay muted loop playsInline />
+                ) : (
+                  <img className="h-full w-full object-cover" src={asset(`/video/${site.reel.poster}`)} alt="" />
+                ))}
+              {!code && <div className="absolute inset-0 bg-linear-to-r from-[#100c0a] via-[#100c0a]/85 to-[#100c0a]/40" />}
+              {code && (
+                <div className="absolute right-12 top-16 hidden md:block">
+                  <Terminal projects={projects} />
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

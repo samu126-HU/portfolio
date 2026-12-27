@@ -32,7 +32,7 @@ export function Projects({ projects }: { projects: CodeProject[] }) {
       </p>
       <ul className="grid gap-4">
         {shown.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} className="reveal">
             <TransitionLink
               href={`/code/${p.slug}`}
               onClick={morph}

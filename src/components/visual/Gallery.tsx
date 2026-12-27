@@ -72,7 +72,7 @@ export function Gallery({ projects }: { projects: VisualProject[] }) {
       {videos.length > 0 && (
         <ul className="mb-12 grid gap-8 md:grid-cols-2">
           {videos.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="reveal">
               <VideoCard project={p} />
             </li>
           ))}

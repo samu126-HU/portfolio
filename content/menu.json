@@ -1,5 +1,20 @@
 [
-  { "id": "photography", "label": "Photography", "description": "Portraits, events", "href": "/visual?type=photography", "preview": "[FEATURED PHOTO]" },
-  { "id": "video", "label": "Video", "description": "Films, music videos", "href": "/visual?type=video", "preview": "[SHOWREEL, muted loop]" },
-  { "id": "software", "label": "Software", "description": "Development projects", "href": "/code", "preview": "" }
+  {
+    "id": "photography",
+    "label": "Photography",
+    "description": "Portraits, events",
+    "href": "/visual?type=photography"
+  },
+  {
+    "id": "video",
+    "label": "Video",
+    "description": "Films, music videos",
+    "href": "/visual?type=video"
+  },
+  {
+    "id": "software",
+    "label": "Software",
+    "description": "Development projects",
+    "href": "/code"
+  }
 ]

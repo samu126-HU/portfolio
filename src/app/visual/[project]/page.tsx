@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/meta";
 import { TransitionLink } from "@/components/shared/Transitions";
 import { Hero } from "@/components/visual/Hero";
 import { Masonry } from "@/components/visual/Masonry";
@@ -14,7 +15,8 @@ export const generateStaticParams = () => visualProjects().map((p) => ({ project
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
   const found = visualProjects().find((p) => p.slug === project);
-  return { title: found?.title, description: found?.summary };
+  if (!found) return {};
+  return pageMeta({ title: found.title, description: found.summary, path: `/visual/${project}/`, image: `visual-${project}` });
 }
 
 export default async function ProjectPage({ params }: Props) {

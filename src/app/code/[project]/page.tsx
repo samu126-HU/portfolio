@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/meta";
 import { SectionNav } from "@/components/code/SectionNav";
 import { Tags } from "@/components/code/Tags";
 import { Picture } from "@/components/shared/Picture";
@@ -14,7 +15,8 @@ export const generateStaticParams = () => codeProjects().map((p) => ({ project: 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
   const found = codeProjects().find((p) => p.slug === project);
-  return { title: found?.name, description: found?.summary };
+  if (!found) return {};
+  return pageMeta({ title: found.name, description: found.summary, path: `/code/${project}/`, image: `code-${project}` });
 }
 
 const sections = [
@@ -61,7 +63,7 @@ export default async function CaseStudy({ params }: Props) {
         <SectionNav sections={sections} />
         <div className="max-w-2xl space-y-16">
           {sections.map((s) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-44">
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="reveal scroll-mt-44">
               <h2 id={`${s.id}-title`} className="mb-4 font-display text-2xl">
                 {s.label}
               </h2>

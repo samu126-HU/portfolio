@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import site from "@content/site.json";
+import { pageMeta } from "@/lib/meta";
 import { ContactForm } from "@/components/contact/ContactForm";
 
-export const metadata: Metadata = { title: "Contact", description: `Book ${site.name} for photography, video or software development.` };
+export const metadata: Metadata = pageMeta({ title: "Contact", description: `Book ${site.name} for photography, video or software development.`, path: "/contact/", image: "contact" });
 
 export default function ContactPage() {
   // Placeholders stay as plain text until a real address is filled in.

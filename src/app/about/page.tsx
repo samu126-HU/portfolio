@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import site from "@content/site.json";
+import { pageMeta } from "@/lib/meta";
 import { TransitionLink } from "@/components/shared/Transitions";
 import { asset } from "@/lib/asset";
 
-export const metadata: Metadata = { title: "About", description: `About ${site.name}: photography, video and software development.` };
+export const metadata: Metadata = pageMeta({ title: "About", description: `About ${site.name}: photography, video and software development.`, path: "/about/", image: "about" });
 
 const sides = [
   { theme: "visual", title: "Visual", text: site.about.visual, href: "/visual", link: "See the visual work" },
@@ -39,7 +40,7 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <section aria-labelledby="both" className="mt-16 max-w-2xl">
+      <section aria-labelledby="both" className="reveal mt-16 max-w-2xl">
         <h2 id="both" className="text-2xl font-semibold">
           Where they meet
         </h2>

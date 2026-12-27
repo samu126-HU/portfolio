@@ -11,7 +11,7 @@ export function Masonry({ shots }: { shots: Shot[] }) {
     <>
       <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3">
         {shots.map((shot, i) => (
-          <li key={shot.img.base} className="mb-3 break-inside-avoid">
+          <li key={shot.img.base} className="reveal mb-3 break-inside-avoid">
             <button type="button" onClick={() => setOpen(i)} className="group block w-full cursor-zoom-in overflow-hidden" aria-label={`Open ${shot.img.alt}`}>
               <Picture
                 img={shot.img}

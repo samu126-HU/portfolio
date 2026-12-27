@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "images": "node scripts/images.mjs",
+    "images": "node scripts/images.mjs && node scripts/og.mjs",
     "predev": "npm run images",
     "dev": "next dev",
     "prebuild": "npm run images",

@@ -88,3 +88,30 @@ html:has(dialog[open]) { overflow: hidden; }
 /* A thumbnail growing into a project header. */
 ::view-transition-group(hero) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
 ::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }
+
+/* Scroll reveals, run by the browser. Where unsupported, content is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal { from { translate: 0 40px; } to { translate: 0 0; } }
+
+/* Custom cursor: only switched on for a mouse. Dialogs and text fields keep the normal one. */
+html.cursor-on, html.cursor-on :is(a, button, label, video) { cursor: none; }
+html.cursor-on :is(input, textarea, select) { cursor: auto; }
+html.cursor-on dialog, html.cursor-on dialog * { cursor: auto; }
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0;
+  mix-blend-mode: difference;
+}
+.cursor::after {
+  content: ""; position: absolute; width: 14px; height: 14px; margin: -7px;
+  border-radius: 999px; border: 2px solid #fff; background: #fff;
+  transition: width 0.2s, height 0.2s, margin 0.2s, background-color 0.2s;
+}
+html.cursor-on .cursor[data-over="true"]::after { width: 44px; height: 44px; margin: -22px; background: transparent; }

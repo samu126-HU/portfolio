@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import site from "@content/site.json";
+import { pageMeta } from "@/lib/meta";
 import skills from "@content/skills.json";
 import { Projects } from "@/components/code/Projects";
 import { codeProjects } from "@/lib/code";
 
-export const metadata: Metadata = { title: "Software development", description: `Software development projects by ${site.name}.` };
+export const metadata: Metadata = pageMeta({ title: "Software development", description: `Software development projects by ${site.name}.`, path: "/code/", image: "code" });
 
 export default function CodePage() {
   return (
