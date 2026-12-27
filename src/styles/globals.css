@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* One set of token names, three sets of values. */
+:root,
+[data-theme="neutral"] {
+  --bg: #1a1a1c;
+  --ink: #f3ede4;
+  --muted: #bdb7b0;
+  --accent: #f3ede4;
+  --line: #3a3a40;
+  --display: "Schibsted Grotesk Variable", sans-serif;
+}
+[data-theme="visual"] {
+  --bg: #100c0a;
+  --ink: #f3ede4;
+  --muted: #a89b8f;
+  --accent: #ff9d4d;
+  --line: #2e241e;
+  --display: "Bodoni Moda Variable", serif;
+}
+[data-theme="code"] {
+  --bg: #0b1220;
+  --ink: #dde7f7;
+  --muted: #93a4c3;
+  --accent: #6cb8ff;
+  --line: #22314d;
+  --display: "Martian Mono Variable", monospace;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-display: var(--display);
+  --font-sans: "Schibsted Grotesk Variable", sans-serif;
+}
+
+html { color-scheme: dark; background: #100c0a; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.shell { min-height: 100svh; background: var(--bg); color: var(--ink); }
+.shell[data-theme="code"] {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Ordinary page change: a short crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 180ms; }
+
+/* Changing sides: the new page wipes over the old, led by the seam. */
+html[data-wipe]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html[data-wipe]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 520ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+html[data-wipe="code"]::view-transition-new(root) { animation-name: wipe-from-right; }
+html[data-wipe="visual"]::view-transition-new(root) { animation-name: wipe-from-left; }
+
+.seam { display: none; position: fixed; inset-block: 0; width: 2px; background: #f3ede4; z-index: 50; pointer-events: none; }
+html[data-wipe] .seam { display: block; animation: 520ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+html[data-wipe="code"] .seam { animation-name: seam-from-right; }
+html[data-wipe="visual"] .seam { animation-name: seam-from-left; }
+
+@keyframes wipe-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes wipe-from-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes seam-from-right { from { left: 100%; } to { left: -2px; } }
+@keyframes seam-from-left { from { left: -2px; } to { left: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

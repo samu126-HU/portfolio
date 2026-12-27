@@ -1,0 +1,10 @@
+{
+  "name": "Andras Perak",
+  "tagline": "[TAGLINE]",
+  "bio": "[BIO]",
+  "email": "[EMAIL]",
+  "socials": [
+    { "label": "[SOCIAL 1]", "url": "" },
+    { "label": "[SOCIAL 2]", "url": "" }
+  ]
+}
